@@ -176,7 +176,7 @@ Suggested demos:
 3. Multilingual ID or admission form in English plus Hindi/Marathi
 4. PDF upload containing multiple pages
 
-## Notes for hackathon presentation
+## Notes
 
 - The prototype is intentionally explainable-first rather than black-box-first.
 - Detection weights can be tuned quickly for different document classes.
@@ -184,7 +184,7 @@ Suggested demos:
   - Original page
   - Highlighted output
   - ELA image
-  - Suspicion heatmap
+  - Suspicion heatma
 
 ## Optional next upgrades
 
