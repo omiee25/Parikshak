@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Parikshak | Explainable Forgery Detection</title>
+    <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+    <div class="shell">
+        <header class="hero">
+            <div>
+                <p class="eyebrow">Explainable AI for document trust</p>
+                <h1>Parikshak</h1>
+                <p class="subtitle">Forgery detection for admissions, scholarships, and public verification workflows.</p>
+            </div>
+            <div class="hero-card">
+                <div class="metric-label">Why officers like it</div>
+                <div class="metric-value">Clear reasons, not just a score</div>
+                <p>Every flagged region is tied to a module, confidence, and plain-language explanation.</p>
+            </div>
+        </header>
+
+        <main class="workspace">
+            <section class="panel upload-panel">
+                <h2>Upload Document</h2>
+                <form id="uploadForm">
+                    <label class="dropzone" for="document">
+                        <input id="document" name="file" type="file" accept=".pdf,.png,.jpg,.jpeg" required>
+                        <span class="dropzone-title">Drop PDF, JPG, or PNG here</span>
+                        <span class="dropzone-note">Supports multilingual OCR in English, Hindi, and Marathi.</span>
+                    </label>
+
+                    <label class="field">
+                        <span>OCR languages</span>
+                        <input id="languages" name="languages" type="text" value="en,hi,mr">
+                    </label>
+
+                    <button class="primary-btn" type="submit">Analyze Document</button>
+                </form>
+
+                <div id="status" class="status idle">Waiting for a document.</div>
+            </section>
+
+            <section class="panel results-grid">
+                <div class="viewer">
+                    <div class="viewer-header">
+                        <h2>Document Preview</h2>
+                        <div class="toggle-group">
+                            <button class="toggle-btn active" data-mode="highlighted">Highlights</button>
+                            <button class="toggle-btn" data-mode="original">Original</button>
+                            <button class="toggle-btn" data-mode="ela">ELA</button>
+                            <button class="toggle-btn" data-mode="heatmap">Heatmap</button>
+                        </div>
+                    </div>
+                    <div id="previewFrame" class="preview-frame empty">No analysis yet.</div>
+                </div>
+
+                <div class="insights">
+                    <div id="scoreCard" class="score-card neutral">
+                        <div class="score-caption">Forgery confidence</div>
+                        <div id="scoreValue" class="score-value">0%</div>
+                        <div id="verdict" class="verdict">Awaiting analysis</div>
+                    </div>
+
+                    <div class="insight-block">
+                        <h3>Explainability Summary</h3>
+                        <p id="summary">Upload a document to generate reasons, overlays, and a score breakdown.</p>
+                    </div>
+
+                    <div class="insight-block">
+                        <h3>Reasons</h3>
+                        <ul id="reasonsList" class="reason-list"></ul>
+                    </div>
+
+                    <div class="insight-block">
+                        <h3>Module Breakdown</h3>
+                        <div id="moduleBreakdown" class="module-list"></div>
+                    </div>
+
+                    <div class="insight-block">
+                        <h3>Flagged Regions</h3>
+                        <div id="regionList" class="region-list"></div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="/static/app.js"></script>
+</body>
+</html>
